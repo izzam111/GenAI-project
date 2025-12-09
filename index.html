@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinel AI Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Navbar -->
+    <header class="top-nav">
+        <div class="project-name">🛡️ Sentinel AI</div>
+        <nav class="nav-links">
+            <a href="#">🏠 Home</a>
+            <a href="#">📄 About</a>
+            <a href="#">✉️ Contact</a>
+            <a href="#">⚙️ Settings</a>
+        </nav>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="sidebar-title">Preset Vulnerabilities</h2>
+            <ul id="vulnerabilities-list"></ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <center><h1>🛡️ AI Security Dashboard</h1></center>
+                <p>Type a security issue or select one from the sidebar to get an AI-generated analysis.</p>
+            </header>
+
+            <!-- Input Section -->
+            <section class="input-section">
+                <textarea id="userInput" placeholder="Type your security issue here..."></textarea>
+                <button id="analyzeButton">Analyze My Issue</button>
+            </section>
+
+            <!-- Analysis Card -->
+            <section id="analysis-card" class="hidden">
+                <h2>Analysis for: <span id="vuln-title"></span></h2>
+                <p id="loading-status" class="hidden">Analyzing with Ollama...</p>
+                
+                <div class="cards-container">
+                    <div class="card summary-card">
+                        <h3>❓ Summary</h3>
+                        <p id="ai-summary"></p>
+                    </div>
+                    <div class="card cause-card">
+                        <h3>⚠️ Cause</h3>
+                        <p id="ai-cause"></p>
+                    </div>
+                    <div class="card solution-card">
+                        <h3>🛠️ Solution</h3>
+                        <p id="ai-solution"></p>
+                    </div>
+                    <div class="card prevention-card">
+                        <h3>🛡️ Prevention</h3>
+                        <p id="ai-prevention"></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
